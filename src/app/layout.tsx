@@ -66,9 +66,9 @@ export default function RootLayout({
                 <strong>Visit or contact us</strong>
                 <span>728 General Luis St. Caybiga Caloocan City</span>
                 <span>VAT Reg. TIN: 601-163-860-00000</span>
-                <span>
+                {/* <span>
                   Tel.: <a href="tel:83324584">8332-4584</a>
-                </span>
+                </span> */}
                 <span>
                   Cel.: <a href="tel:+639458258802">09458258802</a>
                 </span>
