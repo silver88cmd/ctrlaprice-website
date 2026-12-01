@@ -17,6 +17,24 @@ export type Product = {
   image_url: string | null;
 };
 
+const listedBrands = [
+  "3m", "abb", "ac30", "airtac", "airwork", "amcell", "anly", "aoasis",
+  "aotoro", "armak", "atdc-yc", "autonics", "bend", "berm", "chimei",
+  "chint", "control a", "control a (OEM)", "cumarks", "delta", "duraflex",
+  "flexcon", "folinn", "fotek", "fuji", "fujipipes", "fullcell", "gates",
+  "gewiss", "geya", "gtric", "h", "hailing", "hanco", "hanyoung", "happy",
+  "helukanel", "himel", "hongda", "idec", "ifm", "jihn", "julong", "jfx",
+  "jyio", "kelever", "kilomega", "kinco", "kinee", "koten", "kumwell",
+  "kunpeng", "lctc", "lmk", "local", "ls", "mcgill", "meanwell", "megawire",
+  "mettler toledo", "mitsubishi", "mypin", "O111ROM", "O11Rom", "oem",
+  "oem/Berm", "Omch", "Omron", "p", "panasonic", "penn-union",
+  "pepperl+fuchs", "phelps dodge", "philflex", "powerflex", "powtran",
+  "richland", "rxlg", "samwha", "sanwoo", "sb", "schneider", "sicoma",
+  "siemens", "sm", "smc", "sompom", "songo", "suntree", "supmeter", "svl",
+  "taxnele", "thermowell", "veikong", "wam", "wce", "weinview", "wixim",
+  "wonkedg", "xitold", "wonkedq", "xrkc", "ybly", "yuken", "zemic",
+];
+
 export async function getProducts(limit?: number) {
   "use cache";
   cacheLife("hours");
@@ -87,12 +105,19 @@ export async function getBrands() {
 
   if (error) {
     console.error("Error loading product brands:", error.message);
-    return [];
+    return listedBrands;
   }
 
-  return [...new Set(
-    (data ?? [])
-      .map((item) => item.brand?.trim())
-      .filter((brand): brand is string => Boolean(brand))
-  )];
+  const brands = new Map(
+    listedBrands.map((brand) => [brand.toLowerCase(), brand])
+  );
+
+  for (const item of data ?? []) {
+    const brand = item.brand?.trim();
+    if (brand && !brands.has(brand.toLowerCase())) {
+      brands.set(brand.toLowerCase(), brand);
+    }
+  }
+
+  return [...brands.values()];
 }

@@ -90,7 +90,7 @@ async function ProductsPageContent({ searchParams }: Props) {
   }
 
   if (brand) {
-    query = query.eq("brand", brand);
+    query = query.ilike("brand", brand);
   }
 
   const from = (currentPage - 1) * PAGE_SIZE;

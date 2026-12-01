@@ -286,7 +286,7 @@ textarea {
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -1612,13 +1612,19 @@ textarea {
 
 @media (max-width: 600px) {
   .catalog-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+
+  .brand-sidebar,
+  .catalog-results {
+    min-width: 0;
   }
 
   .brand-tabs {
     flex-direction: row;
     gap: 8px;
+    width: 100%;
     max-height: none;
     padding-bottom: 8px;
     overflow-x: auto;
