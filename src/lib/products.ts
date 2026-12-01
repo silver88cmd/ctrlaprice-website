@@ -18,7 +18,7 @@ export type Product = {
 };
 
 const listedBrands = [
-  "3m", "abb", "ac30", "airtac", "airwork", "amcell", "anly", "aoasis",
+  "3m", "abb", "ac30", "airtac", "airwork", "amcells", "anly", "aoasis",
   "aotoro", "armak", "atdc-yc", "autonics", "bend", "berm", "chimei",
   "chint", "control a", "control a (OEM)", "cumarks", "delta", "duraflex",
   "flexcon", "folinn", "fotek", "fuji", "fujipipes", "fullcell", "gates",

@@ -366,6 +366,13 @@ textarea {
   font-weight: 700;
 }
 
+.product-brand,
+.brand-tab,
+.details-info > .eyebrow,
+.results-heading span {
+  text-transform: uppercase;
+}
+
 .product-info h3 {
   display: -webkit-box;
   min-height: 40px;
