@@ -51,17 +51,20 @@ export default function ProductCard({
                     ? "Out of stock"
                     : `${product.quantity} available`}
               </span>
-              <span className="product-price-separator" aria-hidden="true">
-                •
-              </span>
-              <strong className="product-price">
-                {product.selling_price != null
-                  ? `₱${Number(product.selling_price).toLocaleString("en-PH", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}`
-                  : "Price on request"}
-              </strong>
+            </div>
+            <div className="product-prices">
+              <p className="product-price-row">
+                <span className="product-price-label">Selling price</span>
+                <strong className="product-price">
+                  {formatPrice(product.selling_price)}
+                </strong>
+              </p>
+              <p className="product-price-row">
+                <span className="product-price-label">Price online</span>
+                <strong className="product-online-price">
+                  {formatPrice(product.online_price)}
+                </strong>
+              </p>
             </div>
             <span className="product-view">
               View details <UiIcon name="arrow-right" size={14} />
@@ -79,4 +82,13 @@ export default function ProductCard({
       />
     </article>
   );
+}
+
+function formatPrice(price: number | null) {
+  return price != null
+    ? `₱${Number(price).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}`
+    : "Price on request";
 }

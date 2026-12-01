@@ -39,24 +39,31 @@ function ProductCatalogSkeleton() {
         <span className="skeleton skeleton-button" />
       </div>
 
-      <div className="brand-tabs" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, index) => (
-          <span className="skeleton skeleton-tab" key={index} />
-        ))}
-      </div>
+      <div className="catalog-layout">
+        <aside className="brand-sidebar" aria-hidden="true">
+          <h2>Brands</h2>
+          <nav className="brand-tabs">
+            {Array.from({ length: 5 }, (_, index) => (
+              <span className="skeleton skeleton-tab" key={index} />
+            ))}
+          </nav>
+        </aside>
 
-      <div className="product-grid">
-        {Array.from({ length: PAGE_SIZE }, (_, index) => (
-          <article className="product-card skeleton-product-card" key={index}>
-            <div className="skeleton skeleton-product-image" />
-            <div className="skeleton-product-info">
-              <span className="skeleton skeleton-line skeleton-brand" />
-              <span className="skeleton skeleton-line skeleton-name" />
-              <span className="skeleton skeleton-line skeleton-item-number" />
-              <span className="skeleton skeleton-line skeleton-price" />
-            </div>
-          </article>
-        ))}
+        <div className="catalog-results">
+          <div className="product-grid">
+            {Array.from({ length: PAGE_SIZE }, (_, index) => (
+              <article className="product-card skeleton-product-card" key={index}>
+                <div className="skeleton skeleton-product-image" />
+                <div className="skeleton-product-info">
+                  <span className="skeleton skeleton-line skeleton-brand" />
+                  <span className="skeleton skeleton-line skeleton-name" />
+                  <span className="skeleton skeleton-line skeleton-item-number" />
+                  <span className="skeleton skeleton-line skeleton-price" />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -129,95 +136,102 @@ async function ProductsPageContent({ searchParams }: Props) {
         )}
       </form>
 
-      <nav className="brand-tabs" aria-label="Filter products by brand">
-        <Link
-          href={buildProductsHref({ search })}
-          className={`brand-tab${brand ? "" : " brand-tab-active"}`}
-          aria-current={brand ? undefined : "page"}
-        >
-          All brands
-        </Link>
-        {brands.map((item) => (
-          <Link
-            key={item}
-            href={buildProductsHref({
-              search,
-              brand: item,
-            })}
-            className={`brand-tab${brand === item ? " brand-tab-active" : ""}`}
-            aria-current={brand === item ? "page" : undefined}
-          >
-            {item}
-          </Link>
-        ))}
-      </nav>
+      <div className="catalog-layout">
+        <aside className="brand-sidebar">
+          <h2>Brands</h2>
+          <nav className="brand-tabs" aria-label="Filter products by brand">
+            <Link
+              href={buildProductsHref({ search })}
+              className={`brand-tab${brand ? "" : " brand-tab-active"}`}
+              aria-current={brand ? undefined : "page"}
+            >
+              All brands
+            </Link>
+            {brands.map((item) => (
+              <Link
+                key={item}
+                href={buildProductsHref({
+                  search,
+                  brand: item,
+                })}
+                className={`brand-tab${brand === item ? " brand-tab-active" : ""}`}
+                aria-current={brand === item ? "page" : undefined}
+              >
+                {item}
+              </Link>
+            ))}
+          </nav>
+        </aside>
 
-      <div className="results-heading">
-        <p>
-          <UiIcon name="box" size={16} />
-          Showing <strong>{products.length}</strong> of{" "}
-          <strong>{totalProducts}</strong> products
-        </p>
-        <div>
-          {brand && <span>Brand: {brand}</span>}
+        <div className="catalog-results">
+          <div className="results-heading">
+            <p>
+              <UiIcon name="box" size={16} />
+              Showing <strong>{products.length}</strong> of{" "}
+              <strong>{totalProducts}</strong> products
+            </p>
+            <div>
+              {brand && <span>Brand: {brand}</span>}
+            </div>
+          </div>
+
+          {error ? (
+            <p className="error-message">
+              Unable to load products. Please try again.
+            </p>
+          ) : products.length > 0 ? (
+            <div className="product-grid">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state">
+              <span className="empty-state-icon">
+                <UiIcon name="search" size={24} />
+              </span>
+              <h2>No products found</h2>
+              <p>Try a different search term or category.</p>
+            </div>
+          )}
+
+          {!error && totalPages > 1 && (
+            <nav className="pagination" aria-label="Product pages">
+              {currentPage > 1 ? (
+                <Link
+                  href={buildProductsHref({
+                    search,
+                    brand,
+                    page: currentPage - 1,
+                  })}
+                  className="pagination-link"
+                >
+                  Previous
+                </Link>
+              ) : (
+                <span className="pagination-link pagination-disabled">Previous</span>
+              )}
+              <span className="pagination-status">
+                Page {currentPage} of {totalPages}
+              </span>
+              {currentPage < totalPages ? (
+                <Link
+                  href={buildProductsHref({
+                    search,
+                    brand,
+                    page: currentPage + 1,
+                  })}
+                  className="pagination-link"
+                >
+                  Next <UiIcon name="arrow-right" size={14} />
+                </Link>
+              ) : (
+                <span className="pagination-link pagination-disabled">Next</span>
+              )}
+            </nav>
+          )}
         </div>
       </div>
-
-      {error ? (
-        <p className="error-message">
-          Unable to load products. Please try again.
-        </p>
-      ) : products.length > 0 ? (
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      ) : (
-        <div className="empty-state">
-          <span className="empty-state-icon">
-            <UiIcon name="search" size={24} />
-          </span>
-          <h2>No products found</h2>
-          <p>Try a different search term or category.</p>
-        </div>
-      )}
-
-      {!error && totalPages > 1 && (
-        <nav className="pagination" aria-label="Product pages">
-          {currentPage > 1 ? (
-            <Link
-              href={buildProductsHref({
-                search,
-                brand,
-                page: currentPage - 1,
-              })}
-              className="pagination-link"
-            >
-              Previous
-            </Link>
-          ) : (
-            <span className="pagination-link pagination-disabled">Previous</span>
-          )}
-          <span className="pagination-status">
-            Page {currentPage} of {totalPages}
-          </span>
-          {currentPage < totalPages ? (
-            <Link
-              href={buildProductsHref({
-                search,
-                brand,
-                page: currentPage + 1,
-              })}
-              className="pagination-link"
-            >
-              Next <UiIcon name="arrow-right" size={14} />
-            </Link>
-          ) : (
-            <span className="pagination-link pagination-disabled">Next</span>
-          )}
-        </nav>
-      )}
     </section>
   );
 }
