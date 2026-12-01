@@ -324,7 +324,7 @@ textarea {
 
 .product-image {
   position: relative;
-  height: 210px;
+  height: 170px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -345,7 +345,7 @@ textarea {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 18px;
+  padding: 14px;
 }
 
 .product-brand,
@@ -367,10 +367,14 @@ textarea {
 }
 
 .product-info h3 {
-  min-height: 42px;
-  margin: 8px 0;
-  font-size: 16px;
-  line-height: 1.4;
+  display: -webkit-box;
+  min-height: 40px;
+  margin: 6px 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .product-name {
@@ -384,15 +388,15 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 11px;
+  gap: 7px;
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 9px;
 }
 
 .product-stock-price {
   display: flex;
   align-items: center;
-  min-height: 24px;
+  min-height: 18px;
 }
 
 .product-stock {
@@ -411,7 +415,7 @@ textarea {
 
 .product-prices {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 
 .product-price-row {
@@ -430,7 +434,7 @@ textarea {
 
 .product-card-bottom .product-price {
   color: var(--primary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 1.35;
   text-align: right;
@@ -438,7 +442,7 @@ textarea {
 
 .product-card-bottom .product-online-price {
   color: var(--foreground);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.35;
   text-align: right;
@@ -544,6 +548,10 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
 }
 
 .brand-tab {
@@ -725,13 +733,13 @@ textarea {
 }
 
 .skeleton-product-image {
-  height: 210px;
+  height: 170px;
 }
 
 .skeleton-product-info {
   display: grid;
   gap: 12px;
-  padding: 18px;
+  padding: 14px;
 }
 
 .skeleton-line {
@@ -1609,12 +1617,19 @@ textarea {
   }
 
   .brand-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-direction: row;
+    gap: 8px;
+    max-height: none;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
   }
 
   .brand-tab {
-    overflow-wrap: anywhere;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .product-grid {
