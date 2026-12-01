@@ -56,10 +56,11 @@ async function ProductDetailsContent({ params }: Props) {
 
   if (!product) notFound();
 
-  const price =
-    product.selling_price != null
-      ? `₱${Number(product.selling_price).toLocaleString("en-PH", {
+  const formatPrice = (price: number | null) =>
+    price != null
+      ? `₱${Number(price).toLocaleString("en-PH", {
           minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
         })}`
       : "Price on request";
 
@@ -92,7 +93,16 @@ async function ProductDetailsContent({ params }: Props) {
             Item No. {product.item_number}
           </p>
 
-          <p className="details-price">{price}</p>
+          <div className="details-prices">
+            <p className="details-price">
+              <span>Selling price</span>
+              <strong>{formatPrice(product.selling_price)}</strong>
+            </p>
+            <p className="details-online-price">
+              <span>Price online</span>
+              <strong>{formatPrice(product.online_price)}</strong>
+            </p>
+          </div>
 
           <div className="details-table">
             <div>

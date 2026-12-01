@@ -936,11 +936,38 @@ textarea {
   margin-top: 0;
 }
 
-.details-price {
+.details-prices {
+  display: grid;
+  gap: 8px;
+  margin: 28px 0;
+}
+
+.details-price,
+.details-online-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+
+.details-price span,
+.details-online-price span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.details-price strong {
   color: var(--primary);
   font-size: 28px;
   font-weight: 800;
-  margin: 28px 0;
+}
+
+.details-online-price strong {
+  color: var(--foreground);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .details-table {
@@ -1541,9 +1568,16 @@ textarea {
     padding: 0;
   }
 
-  .details-price {
+  .details-prices {
     margin: 20px 0;
+  }
+
+  .details-price strong {
     font-size: 25px;
+  }
+
+  .details-online-price strong {
+    font-size: 18px;
   }
 
   .cart-heading {
