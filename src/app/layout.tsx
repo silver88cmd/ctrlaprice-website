@@ -26,11 +26,14 @@ export default function RootLayout({
               <Link href="/" className="brand-logo" aria-label="CTRLA home">
                 <Image
                   src="/images/2d_logo_caps.png"
-                  alt="Control A Trading and Services Corporation"
+                  alt="CTRLA"
                   width={64}
                   height={64}
                   priority
                 />
+                <span className="brand">
+                  CTRLA<span>.</span>
+                </span>
               </Link>
 
               <SiteNavigation />
@@ -45,10 +48,13 @@ export default function RootLayout({
                 <Link href="/" className="footer-logo" aria-label="CTRLA home">
                   <Image
                     src="/images/2d_logo_caps.png"
-                    alt="Control A Trading and Services Corporation"
+                    alt="CTRLA"
                     width={72}
                     height={72}
                   />
+                  <span className="brand footer-brand">
+                    CTRLA<span>.</span>
+                  </span>
                 </Link>
                 <p className="footer-company-name">
                   Control A Trading and Services Corporation
