@@ -80,6 +80,7 @@ async function ProductsPageContent({ searchParams }: Props) {
   let query = supabase
     .from("products")
     .select("*", { count: "exact" })
+    .order("quantity", { ascending: false, nullsFirst: false })
     .order("product_name", { ascending: true });
 
   if (search) {

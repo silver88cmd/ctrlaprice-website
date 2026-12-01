@@ -42,6 +42,7 @@ export async function getProducts(limit?: number) {
   let query = supabase
     .from("products")
     .select("*")
+    .order("quantity", { ascending: false, nullsFirst: false })
     .order("product_name", { ascending: true });
 
   if (limit) query = query.limit(limit);
