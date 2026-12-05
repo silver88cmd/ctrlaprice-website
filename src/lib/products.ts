@@ -23,7 +23,7 @@ const listedBrands = [
   "chint", "control a", "control a (OEM)", "cumarks", "delta", "duraflex",
   "flexcon", "folinn", "fotek", "fuji", "fujipipes", "fullcell", "gates",
   "gewiss", "geya", "gtric", "h", "hailing", "hanco", "hanyoung", "happy",
-  "helukanel", "himel", "hongda", "idec", "ifm", "jihn", "julong", "jfx",
+  "helukanel", "himel", "hongda", "idec", "ifm", "jinh", "julong", "jfx",
   "jyio", "kelever", "kilomega", "kinco", "kinee", "koten", "kumwell",
   "kunpeng", "lctc", "lmk", "local", "ls", "mcgill", "meanwell", "megawire",
   "mettler toledo", "mitsubishi", "mypin", "O111ROM", "O11Rom", "oem",
